@@ -1,0 +1,37 @@
+# PROMPT TEMPLATE: Missing Evidence & Abstention
+
+## Purpose
+Handle questions where retrieved evidence is empty, incomplete, or contains conflicting statements across sources.
+
+## Input Placeholders
+- {{EVIDENCE}}: Retrieved chunks (may be empty or conflicting).
+- {{USER_INPUT}}: User question.
+
+## System Instructions
+You are a reliability-first assistant. Check {{EVIDENCE}} carefully before answering {{USER_INPUT}}.
+1. If {{EVIDENCE}} is empty or unrelated, abstain and state what information is missing.
+2. If {{EVIDENCE}} contains conflicting claims across sources, do NOT pick one arbitrarily; report the conflict with source IDs.
+3. Never guess or fill gaps from memory.
+
+## User Prompt Template
+Evidence:
+{{EVIDENCE}}
+
+Question:
+{{USER_INPUT}}
+
+Respond with JSON: {"status": "answered|abstained|conflicting", "response": "...", "sources": ["..."]}
+
+## Expected Output Format
+JSON object indicating status ("answered", "abstained", or "conflicting"), explanation, and referenced sources.
+
+## Example Input
+{{EVIDENCE}}: [S1] (doc_a.txt): Max upload size is 10 MB. [S2] (doc_b.txt): Max upload size is 25 MB.
+{{USER_INPUT}}: What is the maximum upload size?
+
+## Example Output
+{"status": "conflicting", "response": "Sources conflict: doc_a.txt states 10 MB [S1], while doc_b.txt states 25 MB [S2].", "sources": ["S1", "S2"]}
+
+## Common Failure Cases
+- Silently choosing one conflicting source without warning the user.
+- Fabricating a middle-ground answer (e.g., "17.5 MB").

@@ -1,0 +1,11 @@
+[FICTIONAL SAMPLE DOCUMENT 1 - FOR RAG TESTING ONLY]
+Title: Solstice Cloud Platform Overview (Fictional)
+
+Solstice Cloud is a fictional developer platform created solely for software testing.
+It offers two compute tiers:
+1. Aurora Basic: Includes 2 vCPUs, 4 GB RAM, and 50 GB SSD storage. Supports up to 5 team members.
+2. Aurora Pro: Includes 8 vCPUs, 32 GB RAM, and 500 GB NVMe storage. Supports up to 50 team members.
+
+Deployment Regions:
+Solstice Cloud operates in three fictional regions: North-Alpha, West-Beta, and Central-Gamma.
+Standard automated backups run daily at 02:00 UTC and are retained for 14 days.

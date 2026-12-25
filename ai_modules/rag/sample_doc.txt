@@ -1,0 +1,14 @@
+TCS AI Hackathon Starter Kit - Sample Reference Document
+
+1. Architecture Overview
+The starter kit separates concerns into a React + Vite frontend, a FastAPI backend, a SQLAlchemy database layer, and modular AI engineering components.
+PostgreSQL is supported as the primary database, while SQLite serves as a zero-configuration local fallback.
+
+2. Reliability Principles
+Every AI response that relies on external knowledge must be grounded in retrieved evidence chunks.
+If the retrieval pipeline returns no relevant evidence above the minimum threshold, the system must abstain rather than fabricate an answer.
+Structured JSON outputs should be validated against expected schemas before being returned to downstream consumers.
+
+3. Hackathon Workflow
+Teams have four hours to adapt this foundation to the announced problem statement.
+Start by updating database models, adding domain-specific API routes, customizing prompts, and running the evaluation suite.

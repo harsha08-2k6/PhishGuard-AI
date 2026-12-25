@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q1",
+    "category": "single_doc",
+    "question": "How much RAM and storage are included in the Aurora Pro compute tier?"
+  },
+  {
+    "id": "q2",
+    "category": "single_doc",
+    "question": "What are the three fictional deployment regions for Solstice Cloud?"
+  },
+  {
+    "id": "q3",
+    "category": "single_doc",
+    "question": "When do automated backups run and how long are they retained?"
+  },
+  {
+    "id": "q4",
+    "category": "single_doc",
+    "question": "How often do Solstice Cloud API keys expire automatically?"
+  },
+  {
+    "id": "q5",
+    "category": "single_doc",
+    "question": "What is the critical incident response SLA for Aurora Pro customers?"
+  },
+  {
+    "id": "q6",
+    "category": "multi_doc",
+    "question": "Compare Aurora Basic and Aurora Pro in terms of team members, support SLA, and audit log retention."
+  },
+  {
+    "id": "q7",
+    "category": "multi_doc",
+    "question": "What security encryption protocol is required and how long are Aurora Pro audit logs retained?"
+  },
+  {
+    "id": "q8",
+    "category": "conflicting",
+    "question": "What is the maximum file upload size per API request?"
+  },
+  {
+    "id": "q9",
+    "category": "insufficient_evidence",
+    "question": "Hardware warranty duration for Quantum printers?"
+  },
+  {
+    "id": "q10",
+    "category": "insufficient_evidence",
+    "question": "Who is the Chief Executive Officer of Solstice Cloud?"
+  },
+  {
+    "id": "q11",
+    "category": "insufficient_evidence",
+    "question": "What is the headquarters street address of Solstice Cloud?"
+  },
+  {
+    "id": "q12",
+    "category": "insufficient_evidence",
+    "question": "What is the monthly subscription price in USD for Aurora Pro?"
+  }
+]

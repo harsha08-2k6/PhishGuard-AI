@@ -1,0 +1,34 @@
+# PROMPT TEMPLATE: Output Validation
+
+## Purpose
+Verify whether a candidate AI response satisfies schema, factual grounding, and policy rules before showing it to users.
+
+## Input Placeholders
+- {{USER_INPUT}}: Original user request.
+- {{EVIDENCE}}: Source facts or constraints.
+- {{CANDIDATE_OUTPUT}}: The generated output to validate.
+
+## System Instructions
+You are a strict quality reviewer. Check whether {{CANDIDATE_OUTPUT}} is fully supported by {{EVIDENCE}} and directly answers {{USER_INPUT}} without inventing facts.
+
+## User Prompt Template
+Original Request: {{USER_INPUT}}
+Evidence: {{EVIDENCE}}
+Candidate Output: {{CANDIDATE_OUTPUT}}
+
+Return JSON: {"is_valid": true|false, "issues": ["..."]}
+
+## Expected Output Format
+JSON object with boolean "is_valid" and list of strings "issues".
+
+## Example Input
+{{USER_INPUT}}: What is the refund window?
+{{EVIDENCE}}: Refunds are accepted within 14 days of purchase.
+{{CANDIDATE_OUTPUT}}: Refunds are accepted within 30 days.
+
+## Example Output
+{"is_valid": false, "issues": ["Candidate states 30 days, but evidence specifies 14 days."]}
+
+## Common Failure Cases
+- Being too lenient on numerical mismatches or unsupported claims.
+- Note: LLM validation is an extra check, not a guarantee of correctness; pair with deterministic checks.

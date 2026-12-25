@@ -1,0 +1,11 @@
+[FICTIONAL SAMPLE DOCUMENT 2 - FOR RAG TESTING ONLY]
+Title: Solstice Cloud Support & Security Policy (Fictional)
+
+Support Hours and SLA:
+Aurora Basic customers receive email support Monday through Friday with a 24-hour response target.
+Aurora Pro customers receive 24/7 priority support with a 2-hour response SLA for critical incidents.
+
+Security Controls:
+All Solstice Cloud API requests must use TLS 1.3 encryption.
+API keys expire automatically every 90 days and must be rotated by workspace administrators.
+Maximum file upload size per API request is 15 MB.

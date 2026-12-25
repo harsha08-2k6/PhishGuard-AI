@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard Active Shield Warning</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #F5F1ED;
+        color: #323232;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .panel {
+        width: 100%;
+        max-width: 680px;
+        background-color: #FFFCFA;
+        border: 1px solid #D8CEC7;
+        border-top: 4px solid #B94F4F;
+        border-radius: 8px;
+        padding: 28px;
+      }
+      .header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #E6DDD6;
+      }
+      .brand {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #B94F4F;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 4px;
+        color: #323232;
+      }
+      .badge {
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        background-color: rgba(185, 79, 79, 0.12);
+        color: #B94F4F;
+        border: 1px solid rgba(185, 79, 79, 0.3);
+        white-space: nowrap;
+      }
+      .url-box {
+        margin-top: 16px;
+        background-color: #F5F1ED;
+        border: 1px solid #D8CEC7;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        word-break: break-all;
+        color: #323232;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .meta-box {
+        background-color: #F5F1ED;
+        border: 1px solid #E6DDD6;
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+      .meta-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #77716D;
+      }
+      .meta-value {
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 3px;
+        color: #323232;
+      }
+      .evidence {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #E6DDD6;
+      }
+      .evidence h2 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #323232;
+        margin-bottom: 8px;
+      }
+      .evidence ul {
+        list-style: disc;
+        padding-left: 18px;
+        font-size: 13px;
+        color: #77716D;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .actions {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid #E6DDD6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .btn {
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn-safe {
+        background-color: #52776B;
+        color: #FFFFFF;
+      }
+      .btn-safe:hover { background-color: #44665B; }
+      .btn-outline {
+        background-color: #FFFCFA;
+        color: #323232;
+        border-color: #D8CEC7;
+      }
+      .btn-outline:hover { background-color: #EAE2DC; }
+      .btn-continue {
+        background: none;
+        border: none;
+        color: #77716D;
+        font-size: 12px;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .btn-continue:hover { color: #B94F4F; }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <div class="header">
+        <div>
+          <span class="brand">PhishGuard Active Shield</span>
+          <h1 id="warning-title">High-Risk Website Detected</h1>
+        </div>
+        <span id="risk-badge" class="badge">PHISHING</span>
+      </div>
+
+      <div id="requested-url" class="url-box">Loading URL...</div>
+
+      <div class="grid">
+        <div class="meta-box">
+          <div class="meta-label">Threat Category</div>
+          <div id="threat-category" class="meta-value">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Heuristic Risk Score</div>
+          <div id="risk-score" class="meta-value">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Suspected Brand</div>
+          <div id="suspected-brand" class="meta-value">None</div>
+        </div>
+      </div>
+
+      <div class="evidence">
+        <h2>Why Active Shield flagged this website</h2>
+        <ul id="evidence-list">
+          <li>Loading detection evidence...</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="return-safety-btn" class="btn btn-safe" type="button">Return to Safety</button>
+          <button id="view-report-btn" class="btn btn-outline" type="button">View Detailed Analysis</button>
+        </div>
+        <button id="continue-anyway-btn" class="btn-continue" type="button">Continue Anyway (Not Recommended)</button>
+      </div>
+    </main>
+    <script src="warning.js"></script>
+  </body>
+</html>

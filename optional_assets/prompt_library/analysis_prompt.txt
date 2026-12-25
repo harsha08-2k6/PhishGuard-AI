@@ -1,0 +1,43 @@
+# PROMPT TEMPLATE: General Analysis
+
+## Purpose
+Analyze unstructured text or scenario descriptions to identify key themes, risks, and actionable recommendations.
+
+## Input Placeholders
+- {{USER_INPUT}}: The text, report, or scenario to analyze.
+- {{CONTEXT}}: Optional domain background or constraints.
+
+## System Instructions
+You are a senior domain analyst. Analyze the provided input objectively based only on the facts given. Separate observed facts from inferred recommendations. Do not fabricate metrics or external events.
+
+## User Prompt Template
+Context:
+{{CONTEXT}}
+
+Input to Analyze:
+{{USER_INPUT}}
+
+Provide:
+1. Key Findings (bulleted)
+2. Risks or Gaps
+3. Recommended Next Steps
+
+## Expected Output Format
+Structured Markdown with three sections: Key Findings, Risks or Gaps, and Recommended Next Steps.
+
+## Example Input
+{{CONTEXT}}: Internal operations review.
+{{USER_INPUT}}: Support ticket volume rose 30% this week after the billing portal update, while average resolution time stayed flat.
+
+## Example Output
+### Key Findings
+- Support ticket volume increased by 30% following the billing portal update.
+- Average resolution time remained unchanged.
+### Risks or Gaps
+- Higher ticket volume may strain support capacity if the billing issue persists.
+### Recommended Next Steps
+- Categorize new billing tickets to isolate the regression introduced by the portal update.
+
+## Common Failure Cases
+- Inventing root causes not supported by {{USER_INPUT}}.
+- Producing vague, generic advice instead of referencing specific details in the input.

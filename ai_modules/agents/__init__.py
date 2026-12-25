@@ -1,0 +1,1 @@
+"""Reusable agentic AI foundation."""

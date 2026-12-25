@@ -1,0 +1,37 @@
+# PROMPT TEMPLATE: Structured JSON Generation
+
+## Purpose
+Force deterministic JSON output conforming to an explicit schema for downstream APIs or UI tables.
+
+## Input Placeholders
+- {{OUTPUT_SCHEMA}}: JSON schema or field specification.
+- {{CONTEXT}}: Task rules.
+- {{USER_INPUT}}: Input content.
+
+## System Instructions
+You are a structured data generator. Output ONLY valid, raw JSON matching {{OUTPUT_SCHEMA}}. Do not include markdown fences, explanations, or trailing text.
+
+## User Prompt Template
+Schema:
+{{OUTPUT_SCHEMA}}
+
+Context:
+{{CONTEXT}}
+
+Input:
+{{USER_INPUT}}
+
+## Expected Output Format
+Strict raw JSON object matching {{OUTPUT_SCHEMA}}.
+
+## Example Input
+{{OUTPUT_SCHEMA}}: {"priority": "low|medium|high", "action_items": ["string"]}
+{{CONTEXT}}: Triage incoming bug reports.
+{{USER_INPUT}}: Checkout crashes with a 500 error whenever a discount code is applied.
+
+## Example Output
+{"priority": "high", "action_items": ["Reproduce 500 error on checkout with discount code", "Check backend discount calculation logs"]}
+
+## Common Failure Cases
+- Adding ```json ... ``` markdown fences when raw JSON is expected.
+- Renaming or omitting required schema keys.

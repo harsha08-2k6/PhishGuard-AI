@@ -1,0 +1,12 @@
+[FICTIONAL SAMPLE DOCUMENT 3 - FOR RAG TESTING ONLY]
+Title: Solstice Cloud Q4 Release Addendum (Fictional)
+
+New Audit Trail Feature:
+Starting in Q4, Aurora Pro workspaces include immutable audit logs stored for 365 days.
+Aurora Basic workspaces retain audit logs for 30 days.
+
+Updated Upload Quota Notice (Conflicting Policy Note):
+An experimental beta note states that the maximum file upload size per API request is 50 MB for Aurora Pro, whereas Document 2 lists 15 MB. Administrators should verify which limit applies to their workspace.
+
+Incident Escalation:
+Critical incidents that remain unresolved after 4 hours are automatically escalated to the fictional Solstice Reliability Team.

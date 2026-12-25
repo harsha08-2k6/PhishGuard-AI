@@ -1,0 +1,35 @@
+# PROMPT TEMPLATE: Text Classification
+
+## Purpose
+Assign a single or multi-label category from a fixed set of allowed labels.
+
+## Input Placeholders
+- {{USER_INPUT}}: The text to classify.
+- {{ALLOWED_LABELS}}: Comma-separated list of valid categories.
+- {{CONTEXT}}: Optional classification rules.
+
+## System Instructions
+You are a strict text classifier. Classify the input into ONLY one of the allowed labels: {{ALLOWED_LABELS}}. If none fit clearly, output "UNCERTAIN". Do not invent new labels.
+
+## User Prompt Template
+Rules: {{CONTEXT}}
+Allowed Labels: {{ALLOWED_LABELS}}
+
+Text:
+{{USER_INPUT}}
+
+Respond with JSON: {"label": "<chosen_label>", "reason": "<one-sentence justification>"}
+
+## Expected Output Format
+JSON object with keys "label" and "reason".
+
+## Example Input
+{{ALLOWED_LABELS}}: billing, technical, account, general
+{{USER_INPUT}}: I was charged twice for my monthly subscription on Tuesday.
+
+## Example Output
+{"label": "billing", "reason": "The user reports a duplicate subscription charge."}
+
+## Common Failure Cases
+- Returning a label outside {{ALLOWED_LABELS}} (e.g., "payment_issue" instead of "billing").
+- Wrapping JSON in extra commentary that breaks strict parsers.

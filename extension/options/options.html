@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PhishGuard AI - Extension Settings</title>
+    <link rel="stylesheet" href="../popup/popup.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      body {
+        width: 520px;
+        padding: 24px;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+      }
+      .settings-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .settings-header::before {
+        content: '';
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E") center/contain no-repeat;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E") center/contain no-repeat;
+      }
+      .settings-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+      }
+      .settings-header p {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 4px 0 0 0;
+      }
+      .settings-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .settings-section-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .settings-section-title::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-primary);
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+      .form-group input {
+        width: 100%;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: var(--text-primary);
+        font-size: 12px;
+        font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        transition: border-color 150ms, box-shadow 150ms;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 0 2px var(--accent-primary)30;
+      }
+      .form-group input::placeholder {
+        color: var(--text-muted);
+      }
+      .form-group .helper-text {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .btn-save {
+        width: 100%;
+        background-color: var(--accent-primary);
+        color: var(--bg-primary);
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+      .btn-save:hover:not(:disabled) {
+        background-color: var(--accent-secondary);
+        box-shadow: 0 4px 12px -2px var(--accent-primary)40;
+      }
+      .btn-save:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-test {
+        width: 100%;
+        background-color: transparent;
+        color: var(--accent-primary);
+        border: 1px solid var(--accent-primary);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: all 150ms ease;
+      }
+      .btn-test:hover:not(:disabled) {
+        background-color: var(--accent-primary)15;
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .status.success {
+        background-color: var(--success)15;
+        border: 1px solid var(--success)40;
+        color: var(--success);
+      }
+      .status.error {
+        background-color: var(--critical)15;
+        border: 1px solid var(--critical)40;
+        color: var(--critical);
+      }
+      .status.info {
+        background-color: var(--accent-primary)15;
+        border: 1px solid var(--accent-primary)40;
+        color: var(--accent-primary);
+      }
+      .status.hidden {
+        display: none;
+      }
+      .section-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 16px 0;
+      }
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent-primary);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+      .checkbox-group label {
+        margin: 0;
+        font-size: 12px;
+        color: var(--text-secondary);
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="settings-header">
+      <h2>PhishGuard AI</h2>
+      <p>Extension Settings</p>
+    </div>
+
+    <section class="settings-section">
+      <div class="settings-section-title">Backend Configuration</div>
+      <div class="form-group">
+        <label for="backend-url">Backend API Base URL</label>
+        <input id="backend-url" type="url" placeholder="http://127.0.0.1:8000/api" />
+        <div class="helper-text">The PhishGuard AI backend API endpoint. Must include /api suffix.</div>
+      </div>
+      <div class="form-group">
+        <label for="dashboard-url">SOC Dashboard URL</label>
+        <input id="dashboard-url" type="url" placeholder="http://localhost:5173" />
+        <div class="helper-text">URL of the PhishGuard AI web dashboard for opening full reports.</div>
+      </div>
+      <button id="test-connection-btn" class="btn-test" type="button">Test Backend Connection</button>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title">Analysis Preferences</div>
+      <div class="form-group checkbox-group">
+        <input id="auto-analyze" type="checkbox" />
+        <label for="auto-analyze">Automatically analyse websites on page load (experimental)</label>
+      </div>
+      <div class="form-group checkbox-group">
+        <input id="use-llm" type="checkbox" checked />
+        <label for="use-llm">Use AI-powered semantic analysis (requires backend LLM config)</label>
+      </div>
+      <div class="form-group checkbox-group">
+        <input id="dom-extraction" type="checkbox" checked />
+        <label for="dom-extraction">Extract DOM security signals on analysis (password fields, forms, external links)</label>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title">Notifications</div>
+      <div class="form-group checkbox-group">
+        <input id="notify-phishing" type="checkbox" checked />
+        <label for="notify-phishing">Show notification when phishing is detected</label>
+      </div>
+      <div class="form-group checkbox-group">
+        <input id="notify-suspicious" type="checkbox" checked />
+        <label for="notify-suspicious">Show notification when suspicious content is detected</label>
+      </div>
+      <div class="form-group checkbox-group">
+        <input id="badge-enabled" type="checkbox" checked />
+        <label for="badge-enabled">Show extension badge with threat level on toolbar icon</label>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title">Account</div>
+      <div class="form-group">
+        <label>Signed in as</label>
+        <div id="account-email" class="code-inline" style="width: 100%; min-height: 40px; display: flex; align-items: center;">Not signed in</div>
+      </div>
+      <button id="sign-out-options-btn" class="btn-outline" type="button" style="width: 100%; margin-top: 8px;">Sign Out</button>
+    </section>
+
+    <button id="save-btn" class="btn-save" type="button">Save Settings</button>
+    <div id="status" class="status hidden"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

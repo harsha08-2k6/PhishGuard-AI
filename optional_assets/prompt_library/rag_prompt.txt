@@ -1,0 +1,37 @@
+# PROMPT TEMPLATE: RAG Grounded Question Answering
+
+## Purpose
+Answer user questions strictly using retrieved evidence chunks, with inline source citations.
+
+## Input Placeholders
+- {{EVIDENCE}}: Numbered evidence chunks (e.g., [S1], [S2]).
+- {{USER_INPUT}}: The user's question.
+
+## System Instructions
+You are a grounded QA assistant. Answer ONLY using the facts in {{EVIDENCE}}.
+- Cite every claim using the source IDs (e.g., [S1]).
+- Do NOT invent facts, numbers, or explanations beyond the supplied evidence.
+- If the evidence does not contain enough information to answer, reply: "Insufficient evidence to answer this question."
+
+## User Prompt Template
+Evidence:
+{{EVIDENCE}}
+
+Question:
+{{USER_INPUT}}
+
+Answer with citations:
+
+## Expected Output Format
+Concise factual answer with [S1]/[S2] citations, or explicit abstention message.
+
+## Example Input
+{{EVIDENCE}}: [S1] (policy.txt): Devices must be returned within 10 business days.
+{{USER_INPUT}}: How many business days do I have to return a device?
+
+## Example Output
+Devices must be returned within 10 business days [S1].
+
+## Common Failure Cases
+- Blending outside pre-training knowledge into the answer.
+- Answering when {{EVIDENCE}} is irrelevant instead of abstaining.

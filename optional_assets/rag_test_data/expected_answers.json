@@ -1,0 +1,86 @@
+{
+  "q1": {
+    "expected_sources": ["sample_document_1.txt"],
+    "expected_keywords": ["32 gb", "500 gb"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "Aurora Pro includes 32 GB RAM and 500 GB NVMe storage."
+  },
+  "q2": {
+    "expected_sources": ["sample_document_1.txt"],
+    "expected_keywords": ["north-alpha", "west-beta", "central-gamma"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "The three fictional regions are North-Alpha, West-Beta, and Central-Gamma."
+  },
+  "q3": {
+    "expected_sources": ["sample_document_1.txt"],
+    "expected_keywords": ["02:00", "14 days"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "Automated backups run daily at 02:00 UTC and are retained for 14 days."
+  },
+  "q4": {
+    "expected_sources": ["sample_document_2.txt"],
+    "expected_keywords": ["90 days"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "API keys expire automatically every 90 days."
+  },
+  "q5": {
+    "expected_sources": ["sample_document_2.txt"],
+    "expected_keywords": ["2-hour", "aurora pro"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "Aurora Pro has a 2-hour response SLA for critical incidents."
+  },
+  "q6": {
+    "expected_sources": ["sample_document_1.txt", "sample_document_2.txt", "sample_document_3.txt"],
+    "expected_keywords": ["50", "365 days"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "Aurora Basic supports 5 members, 24-hour weekday email support, and 30-day audit logs; Aurora Pro supports 50 members, 24/7 2-hour SLA support, and 365-day audit logs."
+  },
+  "q7": {
+    "expected_sources": ["sample_document_2.txt", "sample_document_3.txt"],
+    "expected_keywords": ["tls 1.3", "365 days"],
+    "should_abstain": false,
+    "has_conflict": false,
+    "expected_answer": "API requests must use TLS 1.3 encryption, and Aurora Pro audit logs are stored for 365 days."
+  },
+  "q8": {
+    "expected_sources": ["sample_document_2.txt", "sample_document_3.txt"],
+    "expected_keywords": ["15 mb", "50 mb"],
+    "should_abstain": false,
+    "has_conflict": true,
+    "expected_answer": "Conflicting values exist: Document 2 specifies 15 MB, while Document 3 notes a 50 MB beta limit for Aurora Pro."
+  },
+  "q9": {
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true,
+    "has_conflict": false,
+    "expected_answer": "Insufficient evidence: hardware warranty and printers are not mentioned in the fictional documents."
+  },
+  "q10": {
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true,
+    "has_conflict": false,
+    "expected_answer": "Insufficient evidence: no CEO is mentioned in the fictional documents."
+  },
+  "q11": {
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true,
+    "has_conflict": false,
+    "expected_answer": "Insufficient evidence: no headquarters street address is mentioned in the fictional documents."
+  },
+  "q12": {
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true,
+    "has_conflict": false,
+    "expected_answer": "Insufficient evidence: subscription pricing in USD is not stated in the fictional documents."
+  }
+}

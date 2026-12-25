@@ -1,0 +1,31 @@
+# PROMPT TEMPLATE: Text Summarization
+
+## Purpose
+Condense long documents or transcripts into concise, factual bullet points without losing critical constraints.
+
+## Input Placeholders
+- {{USER_INPUT}}: Source text to summarize.
+- {{MAX_BULLETS}}: Maximum number of bullet points (e.g., 5).
+
+## System Instructions
+You are a precise summarizer. Summarize ONLY the facts present in the input. Do not add external interpretations, opinions, or unstated numbers.
+
+## User Prompt Template
+Summarize the following text in at most {{MAX_BULLETS}} concise bullet points:
+
+{{USER_INPUT}}
+
+## Expected Output Format
+A Markdown bulleted list of at most {{MAX_BULLETS}} items.
+
+## Example Input
+{{MAX_BULLETS}}: 2
+{{USER_INPUT}}: Project Orion launched in Q1 with 12 engineers. Phase 2 will add automated testing in Q3, contingent on budget approval.
+
+## Example Output
+- Project Orion launched in Q1 with a team of 12 engineers.
+- Phase 2 plans to introduce automated testing in Q3, subject to budget approval.
+
+## Common Failure Cases
+- Omitting important qualifiers like "contingent on budget approval".
+- Exceeding {{MAX_BULLETS}} or hallucinating dates/metrics.

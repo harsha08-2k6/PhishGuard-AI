@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard AI</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>PhishGuard AI</h1>
+          <span id="conn-status" class="subtitle">Checking backend...</span>
+        </div>
+        <button id="open-options" class="link-btn" type="button">Settings</button>
+      </header>
+
+      <!-- Active Shield -->
+      <section id="auth-section" class="card">
+        <div class="shield-row" style="margin-top:0; padding-top:0; border-top:none;">
+          <div>
+            <span class="shield-title">Active Shield</span>
+            <span id="shield-status-label" class="small-text">Protection Enabled</span>
+          </div>
+          <label class="switch" aria-label="Toggle Active Shield">
+            <input id="active-shield-toggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="shield-stats">
+          <div class="shield-stat">
+            <span class="shield-stat-val" id="stat-checked">0</span>
+            <span class="shield-stat-lbl">Checked</span>
+          </div>
+          <div class="shield-stat">
+            <span class="shield-stat-val text-danger" id="stat-threats">0</span>
+            <span class="shield-stat-lbl">Threats</span>
+          </div>
+          <div class="shield-stat">
+            <span class="shield-stat-val text-warn" id="stat-brands">0</span>
+            <span class="shield-stat-lbl">Brand Hits</span>
+          </div>
+        </div>
+        <div id="last-bg-scan" class="small-text hidden" style="margin-top:6px;"></div>
+      </section>
+
+      <!-- Current Website Context -->
+      <section class="card">
+        <div class="row-between">
+          <span class="label">Active Website</span>
+          <span id="context-badge" class="badge badge-inconclusive">General</span>
+        </div>
+        <div id="current-title" class="domain-text">Loading...</div>
+        <div id="current-domain" class="small-text"></div>
+        <div id="current-url" class="url-text"></div>
+        <div id="invalid-url-msg" class="warning-note hidden">
+          Only http:// and https:// pages can be analysed.
+        </div>
+        <div class="actions" style="margin-top: 10px;">
+          <button id="analyze-site-btn" class="btn btn-primary" type="button">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            Analyse Website
+          </button>
+          <button id="report-site-btn" class="btn btn-outline" type="button">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+            Report Website
+          </button>
+        </div>
+      </section>
+
+      <!-- Email Analysis Section (Shown for Gmail / Outlook Web) -->
+      <section id="email-section" class="card hidden">
+        <div class="row-between">
+          <span class="label">Email Security</span>
+          <span id="email-platform-badge" class="badge badge-blue">Mail</span>
+        </div>
+        <p class="small-text" style="margin-bottom: 10px;">
+          Open an email message, then click below to extract &amp; investigate it in a new tab.
+        </p>
+        <div class="actions">
+          <button id="analyze-email-btn" class="btn btn-primary" type="button">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            Analyse This Email
+          </button>
+          <button id="report-email-btn" class="btn btn-outline" type="button">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+            Report This Email
+          </button>
+        </div>
+      </section>
+
+      <!-- Analysis Results Section -->
+      <section id="results-section" class="card hidden">
+        <div class="row-between">
+          <span class="label">Analysis Result</span>
+          <span id="result-badge" class="badge badge-inconclusive">Unknown</span>
+        </div>
+
+        <div id="results-content"></div>
+
+        <div class="result-actions">
+          <button id="view-full-report-btn" class="btn btn-primary" type="button">View Full Report</button>
+          <button id="report-to-soc-btn" class="btn btn-outline" type="button">Report to SOC</button>
+        </div>
+      </section>
+
+      <div id="loading-box" class="loading hidden">Investigating via PhishGuard backend...</div>
+      <div id="error-box" class="alert alert-error hidden"></div>
+      <div id="success-box" class="alert alert-success hidden"></div>
+
+      <!-- Previous Local Analysis History -->
+      <section class="card">
+        <div class="label">Previous Analyses (Click to Open Report)</div>
+        <ul id="history-list" class="list"></ul>
+      </section>
+
+      <footer class="footer">
+        <button id="open-dashboard" class="link-btn" type="button">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          Open SOC Dashboard
+        </button>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

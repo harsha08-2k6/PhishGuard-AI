@@ -1,0 +1,34 @@
+# PROMPT TEMPLATE: Information Extraction
+
+## Purpose
+Extract specific entities, dates, quantities, or key-value fields from unstructured text.
+
+## Input Placeholders
+- {{USER_INPUT}}: Unstructured text.
+- {{OUTPUT_SCHEMA}}: Target JSON keys and types.
+
+## System Instructions
+You are an information extraction engine. Extract only explicitly stated values matching {{OUTPUT_SCHEMA}}. If a field is not present in the text, set its value to null. Never guess missing fields.
+
+## User Prompt Template
+Target Schema:
+{{OUTPUT_SCHEMA}}
+
+Source Text:
+{{USER_INPUT}}
+
+Return ONLY valid JSON.
+
+## Expected Output Format
+Valid JSON matching {{OUTPUT_SCHEMA}} with null for missing fields.
+
+## Example Input
+{{OUTPUT_SCHEMA}}: {"vendor": "string", "amount": "number|null", "due_date": "string|null"}
+{{USER_INPUT}}: Invoice from Northstar Logistics for $1,250.00. Payment terms not specified.
+
+## Example Output
+{"vendor": "Northstar Logistics", "amount": 1250.0, "due_date": null}
+
+## Common Failure Cases
+- Guessing a due date instead of returning null.
+- Returning currency symbols inside numeric fields (e.g., "$1,250.00" instead of 1250.0).
